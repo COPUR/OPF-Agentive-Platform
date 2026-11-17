@@ -1,4 +1,5 @@
 @startuml Nebras_SDK_Class_Diagram_v2
+title Nebras Java SDK - Current Class Model (V2)
 skinparam classAttributeIconSize 0
 
 package "com.xbank.opf.sdk" {
@@ -6,7 +7,7 @@ package "com.xbank.opf.sdk" {
   class NebrasClient {
     - String clientId
     - String privateKeyPem
-    - ApiTokenizationService tokenService
+    + NebrasClient(String clientId, String privateKeyPem)
     + executeSalaryBatch(SalaryBatchRequest) : String
     + executeCarLeasePayment(CarLeaseLoanRequest) : String
     - generateDpopProof() : String
@@ -51,10 +52,15 @@ package "com.xbank.opf.sdk.domain" {
 }
 
 NebrasClient --> NebrasIntentMapper : uses
-NebrasClient --> ApiTokenizationService : uses
 NebrasClient ..> SalaryBatchRequest : consumes
 NebrasClient ..> CarLeaseLoanRequest : consumes
 NebrasIntentMapper ..> SalaryBatchRequest : transforms
 NebrasIntentMapper ..> CarLeaseLoanRequest : transforms
+ConsentManager ..> ApiTokenizationService : expected caller sequence
+
+note right of NebrasClient
+  V2 prototype returns mock INTENT_ID values.
+  Real HTTP transport, DPoP signing, and token injection are in BACKLOG.md (OPF2-US-012).
+end note
 
 @enduml

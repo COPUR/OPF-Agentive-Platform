@@ -35,6 +35,16 @@ The platform strictly separates Read commands from Write operations using CQRS (
   3. A CDC (Change Data Capture) tool or polling publisher pushes this to the Kafka Broker.
   4. The ACL picks up the event, translates it, and executes the SOAP call on the mainframe.
 
+## 2.1 Data Component Implementation Matrix (V2 Reality Check)
+
+| Data Component | Documented Target | Current V2 Implementation Status | Backlog Reference |
+| :--- | :--- | :--- | :--- |
+| Agent Session & Economics Memory | MongoDB `MongoMemoryBank` | Implemented prototype (`SessionMemory`, `AgentFteData`, `MongoMemoryBank`) | — |
+| Semantic Vector Cache | PostgreSQL `pgvector` (>0.95 similarity) | Sandbox infra & seed script only (`infrastructure/sandbox/init-embeddings.sh`); no Java app adapter yet | `OPF2-US-006` |
+| Party & Consent Store | MongoDB `party_data` + SHA-256 PII schemas | Untyped `MongoRepository<Object, String>`; no consent state machine or JWT gates yet | `OPF2-US-005` |
+| Transactional Outbox & Silver Copy | PostgreSQL `transaction_outbox` + Kafka CDC | Scaffolded `mediator-layer` without JPA entity/outbox table or CDC publisher yet | `OPF2-US-010` |
+| PII Scrubbing / Tokenization | `Agent3Scoper` SHA-256 hashing & token map | Minimal baseline `Agent3Scoper`; full tokenizer/reconstruction map is target-state | `OPF2-US-007` |
+
 ## 3. Data Sovereignty & PII Handling
 Because AI models are non-deterministic, raw PII (Personally Identifiable Information) must never enter the prompt context window.
 - **The Harness Layer**: Before any prompt is sent to the local Llama-3 model, a Java interface interceptor (`Agent3Scoper`) scans the payload.

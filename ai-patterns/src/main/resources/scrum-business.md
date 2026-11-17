@@ -1,22 +1,24 @@
-Business Architecture & Scrum Execution - X_Bank V2 Directory Mapping
-Within the decoupled Business Architecture of X_Bank, the agile planning lifecycle, BIAN domain alignments, and Scrum ceremonies map directly to the codebase components of our x_bank-agent-native-architecture-framework-v2 structure:
-1. Requirements Ingestion & Mapping (The Scrum Backlog)
-	•	Confluence Space Templates & PRDs: Handled by src/main/java/com/xbank/harness/ingestion/adapter/out/ConfluenceAdapter.java.
-	•	Blueprint Creator App Metadata: Read by src/main/java/com/xbank/harness/ingestion/application/service/IngestionService.java.
-	•	Comala Workflows Approvals: Listened to by src/main/java/com/xbank/harness/governance/adapter/in/JiraWebhookAdapter.java.
-	•	Jira Backlog Generation: Handled by src/main/java/com/xbank/harness/ingestion/adapter/out/JiraAdapter.java.
-	•	BIAN Domain Alignment: Executed by src/main/java/com/xbank/harness/ingestion/application/service/IngestionService.java.
-2. Scrum Ceremonies in the SDLC & ADM Cycle
-	•	Sprint Planning (ADM Phase A/B/C/D):
-	•	Implementation Code: src/main/java/com/xbank/harness/ingestion/application/service/IngestionService.java.
-	•	Mechanism: The Ingestion Domain checks for previous capability reuse before sprint commitments.
-	•	Daily Standup (ADM Phase G - Governance):
-	•	Implementation Code: src/main/java/com/xbank/harness/compliance/application/service/ComplianceService.java.
-	•	Mechanism: Scans active developer commits in the CI/CD pipeline. Any unauthenticated route to the CDE triggers a hard-stop, instantly notifying developers.
-	•	Sprint Review & Demo (ADM Phase E/F - Solutions & Migration):
-	•	Implementation Code: src/main/java/com/xbank/harness/quality/application/service/QualityService.java.
-	•	Mechanism: Evaluates whether the physical running code aligns perfectly with our Confluence specifications (Semantic Triangle Check).
-	•	Sprint Retrospective (ADM Phase H - Change Management):
-	•	Implementation Code: src/main/java/com/xbank/harness/quality/application/service/QualityService.java.
-	•	Mechanism: The Quality Domain computes anonymized DORA metrics and engineering bottlenecks (wait times).
+# OPF Agentive SDLC And Scrum Mapping (V2)
 
+This resource maps business intake, scrum execution, and architecture governance to actual classes under `com.xbank.opf.patterns` in `OPF-Agentive-Platform`.
+
+## Business Intake And Backlog Mapping
+
+| Business Activity | OPF V2 Component | Notes |
+|---|---|---|
+| Agent-FTE coordination & routing | `com.xbank.opf.patterns.fte.FteHarnessCoordinator` | Central coordinator dispatching prompts to roles defined in `AgentFteRole`. |
+| SDLC architecture workflow | `com.xbank.opf.patterns.fte.workflow.SdlcArchitectureWorkflowImpl` | Coordinates durable Temporal activity execution (`SdlcArchitectureActivitiesImpl`). |
+| Scrum ceremonies automation | `com.xbank.opf.patterns.fte.scrum.workflow.ScrumCeremoniesWorkflowImpl` | Automates standup/refinement ceremonies via `ScrumCeremoniesActivitiesImpl`. |
+| Skill evolution loop | `com.xbank.opf.patterns.evolution.SkillEvolutionWorkflowImpl` | Tracks skill progression through `EvolutionActivitiesImpl`. |
+| Agent token budget enforcement | `com.xbank.opf.patterns.fte.economics.FteCostOptimizer` | Validates token budgets and throws `InsufficientFteBudgetException` when exceeded. |
+| Autonomous Open Finance ingestion | `com.xbank.opf.patterns.fte.integration.adapter.in.AgentIngestionKafkaListener` | Consumes Kafka events and dispatches `AUTONOMOUS_INGESTION`. |
+| Model-agnostic harness & memory | `com.xbank.opf.patterns.harness.ModelAgnosticHarness` | Persists conversation history via `MongoMemoryBank` (`MemoryBank`). |
+
+## Scrum And Governance Cycle
+
+| Ceremony / ADM Alignment | V2 Role Focus | Output |
+|---|---|---|
+| Sprint Planning (ADM A–D) | `TOPOLOGY_SYNTHESIS`, `AgentFteWebSocketHandler` | Interactive scoping and session initialization (`FteOnboardingService`). |
+| Daily Standup (ADM G) | `COMPLIANCE_VALIDATION`, `FteCostOptimizer` | Budget/token alerts and guardrail checks (`InsufficientFteBudgetException`). |
+| Sprint Review (ADM E–F) | `STAKEHOLDER_SIGNOFF`, `FteScrumController` | HITL review and outbound GitHub/Jira WebClient notifications (`WebClientGithubAdapter`, `WebClientJiraAdapter`). |
+| Retrospective (ADM H) | `CODE_AUDIT_TELEMETRY`, `SkillEvolutionWorkflowImpl` | Mastery updates and session telemetry in `AgentFteData`. |

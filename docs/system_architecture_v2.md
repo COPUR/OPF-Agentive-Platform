@@ -1,6 +1,8 @@
 # OPF-Agentive-Platform System Architecture
 
-This document outlines the core architectural components of the Agentive-OpenFinance-BAAS platform. The goal is to convert legacy Banking as a Service (BaaS) interfaces into UAECB OpenFinance-compliant endpoints via an Agentive Interface.
+This document outlines the core architectural components of the Agentive-OpenFinance-BAAS platform. The goal is to convert legacy Banking as a Service (BaaS) interfaces into **CBUAE Open Finance** compliant endpoints via an Agentive Interface.
+
+> **Implementation Scope Note (V2):** Kong Gateway, Kong Mesh/OPA, HashVault, pgvector semantic cache, Kafka outbox, and Keycloak realms represent the target-state enterprise architecture; executable V2 prototype slices focus on `ai-patterns` (Agent-FTE coordinator/cost/workflows), `cognitive-layer` (`OpenFinanceController`/`TppAdmissionWorkflow`), `opf-nebras-java-sdk`, `opf-nebras-mcp-server`, `frontend-x-bank-souq`, and `presentation-layer/*`. See [`BACKLOG.md`](../BACKLOG.md) and [`docs/togaf_adm_cycle_review_v2.md`](togaf_adm_cycle_review_v2.md).
 
 ## System Architecture Overview
 

@@ -1,0 +1,46 @@
+@startuml TOGAF_ADM_Cycle_v2
+title OPF-Agentive-Platform V2 — TOGAF 10 ADM Cycle & Remediation View
+
+skinparam shadowing false
+skinparam backgroundColor #f8fafc
+skinparam rectangle {
+    BackgroundColor #eff6ff
+    BorderColor #2563eb
+    RoundCorner 12
+}
+
+rectangle "Preliminary Phase\nRoot pom.xml (JDK 26 JVM / Java 21 target)\n5 AI-Native Pillars & .gitignore Guardrails" as P0 #f1f5f9
+
+package "OPF V2 TOGAF ADM Architecture Cycle" {
+    rectangle "Phase A: Architecture Vision\nCBUAE Open Finance Translation\nC4 Context & Executive Brief" as PA #dbeafe
+    rectangle "Phase B: Business Architecture\n5 Agent-FTE Roles (AgentFteRole)\nScrumCeremoniesWorkflow & FteCostOptimizer" as PB #dcfce7
+    rectangle "Phase C: Information Systems\nMongoMemoryBank, Agent3Scoper, Cognitive\nGaps: Typed Mongo, pgvector, FetchAccountsUseCase" as PC #e0f2fe
+    rectangle "Phase D: Technology Architecture\nSpring Boot 3.2.x + ByteBuddy 1.17.5 + JaCoCo 0.8.15\nSandbox Docker / OpenShift / Terraform" as PD #ede9fe
+
+    rectangle "Requirements Management\nBACKLOG.md & TODO.md\ndocs/gap_todo_v2.md" as RM #ffedd5
+
+    rectangle "Phase E: Opportunities & Solutions\nEvolve Prototype -> Hexagonal V3/V4\nDecouple Stubs Behind Ports" as PE #fef9c3
+    rectangle "Phase F: Migration Planning\nWave Sequencing: Security -> Persistence\n-> Outbox/ACL -> Infra Hardening" as PF #fef3c7
+    rectangle "Phase G: Implementation Governance\nARB / CAB V2 Baselines\nTest Suite Verification Across 6 Modules" as PG #fce7f3
+    rectangle "Phase H: Change Management\nSkillEvolutionWorkflow + scrum-business.md\nPromote Hardened Baseline to V3" as PH #f3e8ff
+}
+
+P0 --> PA
+PA --> PB
+PB --> PC
+PC --> PD
+PD --> PE
+PE --> PF
+PF --> PG
+PG --> PH
+PH --> PA : Feeds V3 Evolution
+
+RM <--> PA
+RM <--> PB
+RM <--> PC
+RM <--> PD
+RM <--> PE
+RM <--> PF
+RM <--> PG
+RM <--> PH
+@enduml

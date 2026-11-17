@@ -5,7 +5,7 @@
 This document outlines the concrete technology stack powering the Agentive Open Finance Platform, designed for extreme scalability, data sovereignty, and zero-trust security.
 
 ## 1. Deployment Platform & Infrastructure (ROSA IaC)
-- **Orchestration**: Red Hat OpenShift on AWS (ROSA). We use explicit Terraform (`main.tf`) Node Pools:
+- **Orchestration (Target-State IaC)**: Red Hat OpenShift on AWS (ROSA) target documented alongside Terraform [`infrastructure/terraform/main.tf`](../infrastructure/terraform/main.tf) (which currently declares `aws_eks_cluster` / `aws_eks_node_group` resources; EKS-vs-ROSA harmonization is tracked in [`BACKLOG.md`](../BACKLOG.md) `OPF2-US-013`):
   - **Core Microservices**: `m6g.xlarge` instances dedicated solely to the synchronous, Hexagonal transactional APIs.
   - **Agentive Spot Pool**: `r6g.2xlarge` Spot Instances to optimize heavy memory workloads (embedding generation, cognitive processing) without starving the core transactional APIs.
 - **Service Mesh**: Istio. All pods are injected with Envoy proxy sidecars for mTLS.
@@ -14,7 +14,7 @@ This document outlines the concrete technology stack powering the Agentive Open 
 ## 2. Application Layer (Frontend & Backend)
 - **Dual Next.js Frontends**: The `Developer Portal` and `Internal HITL Dashboard` use Next.js with React 19, Tailwind CSS, and a Cyber-Corporate dark mode aesthetic (`presentation-layer`).
 - **Gateway & WebSockets**: Spring Cloud Gateway and custom Spring Boot Handlers (`AgentFteWebSocketHandler`) using **Java 21 Virtual Threads** enabling highly concurrent reactive chat streaming.
-- **Microservices Core**: Java 21, Spring Boot 3.x, heavily emphasizing TDD >86%.
+- **Microservices Core**: Java 26 JVM runtime with a Java 21 LTS bytecode target across the root Maven aggregator (`pom.xml`), Spring Boot 3.2.x, ByteBuddy `1.17.5`, and JaCoCo `0.8.15`. Native `--release 26` classfile emission awaits a Spring Boot `4.1.x` upgrade (`OPF2-US-015`). Target TDD coverage threshold is `>86%` (`cognitive-layer`, `ai-patterns`, and `opf-nebras-java-sdk` carry unit tests in V2; `mediator-layer`, `anti-corruption-layer`, and `party-data-service` tests remain backlog items).
 - **Identity Provider (IAM)**: Strict **Hexagonal Architecture** manages Agent Identities via `AgentIdentityProviderPort` and `MockCorporateIdpAdapter`. AWS Secrets Manager/Vault handles decoupled access tokens.
 
 ## 3. Cognitive Agent-FTE Workflow Engine

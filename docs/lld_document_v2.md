@@ -11,6 +11,7 @@ The following describes the exact routing paths for the AI components:
 - **`FteHarnessCoordinator`**: Acts as the central traffic controller. Receives prompts via `AgentFteWebSocketHandler` or `AgentIngestionKafkaListener`.
 - **`FteCostOptimizer`**: Before execution, the Coordinator delegates to the Optimizer to assert budget constraints using `AgentFteData`.
 - **`ModelAgnosticHarness`**: The Temporal workflow executing the prompt. It retrieves the conversation context from `SessionMemory` inside MongoDB.
+- **Implementation Reality Note:** `FinacleAdapter`, `AgentWorkflowService`, `ConsentManagementService`, and `OpenFinanceController`'s workflow query require hexagonal ports and typed persistence tracked in [`BACKLOG.md`](../BACKLOG.md) (`OPF2-US-005`..`010`).
 - **`12-Factor WebClient Ports`**: The Harness translates intent into programmatic actions via strictly decoupled Hexagonal outbound ports (`WebClientGithubAdapter`, `WebClientJiraAdapter`), loaded via Spring `@Value` configs.
 
 ![Sequence Diagram](diagrams/rendered/Sequence_Diagram_v2.svg)

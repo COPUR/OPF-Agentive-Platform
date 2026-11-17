@@ -2,7 +2,9 @@
 **Project:** OPF-Agentive-Platform
 
 ## 1. Executive Summary
-The OPF-Agentive-Platform translates legacy core banking requests into unified Open Finance CBUAE standards.
+The OPF-Agentive-Platform translates legacy core banking requests into unified CBUAE Open Finance standards.
+
+> **Status:** `OpenFinanceController` / `TppAdmissionWorkflow`, `FteHarnessCoordinator` / `ScrumCeremoniesWorkflow`, `opf-nebras-java-sdk`, and `opf-nebras-mcp-server` exist as prototype slices; gateway enforcement, payment outbox/ACL execution, and consent state machines remain tracked in [`BACKLOG.md`](../BACKLOG.md).
 
 ## 2. Architecture Context
 ![System Context](diagrams/rendered/C4_Context_v2.svg)

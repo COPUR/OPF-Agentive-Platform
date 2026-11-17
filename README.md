@@ -91,3 +91,10 @@ For an exhaustive dive into specific architectural constraints, refer to the fol
 | **Deployment Plan** | OpenShift / Terraform execution strategy | [Link](docs/deployment_plan_v2.md) |
 | **Architecture Review Board**| ARB Decisions & Derogations | [Link](docs/arb_document_v2.md) |
 | **Change Advisory Board** | CAB Deployment Risks | [Link](docs/cab_document_v2.md) |
+| **TOGAF ADM Cycle Review** | Preliminary + Phases A–H Assessment | [Link](docs/togaf_adm_cycle_review_v2.md) |
+| **Product Backlog (ADM)** | Prioritized Epics & User Stories | [Link](BACKLOG.md) |
+| **Engineering TODOs** | Actionable P0–P2 Checklist | [Link](TODO.md) |
+| **Gap To-Do List** | V2 Hardening & Remediation Items | [Link](docs/gap_todo_v2.md) |
+| **Diagram Catalogue** | PlantUML Sources & SVG Index | [Link](docs/diagrams/README.md) |
+
+![TOGAF ADM Cycle](docs/diagrams/rendered/TOGAF_ADM_Cycle_v2.svg)
