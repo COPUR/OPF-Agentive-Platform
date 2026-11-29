@@ -12,8 +12,8 @@
 | `OPF2-EPIC-01` | Preliminary Phase | P0 | `DONE` | Root Maven Aggregator, Java 26 JVM Alignment & Artifact Guardrails |
 | `OPF2-EPIC-02` | Phase A: Architecture Vision | P1 | `IN_PROGRESS` | Clarify Implemented vs Target-State Docs & Standardize CBUAE Naming |
 | `OPF2-EPIC-03` | Phase B: Business Architecture | P1 | `IN_PROGRESS` | Agent-FTE Scrum Mapping & Consent / TPP Admission Business Flows |
-| `OPF2-EPIC-04` | Phase C: Data Architecture | P1 | `READY` | Typed MongoDB Documents, `pgvector` Adapter & Outbox Tables |
-| `OPF2-EPIC-05` | Phase C: Application Architecture | P0 | `READY` | Hexagonal Ports (`FetchAccountsUseCase`), JWT Security & Real ACL/MCP/SDK |
+| `OPF2-EPIC-04` | Phase C: Data Architecture | P1 | `IN_PROGRESS` | Typed MongoDB Documents, `pgvector` Adapter & Outbox Tables |
+| `OPF2-EPIC-05` | Phase C: Application Architecture | P0 | `IN_PROGRESS` | Hexagonal Ports (`FetchAccountsUseCase`), JWT Security & Real ACL/MCP/SDK |
 | `OPF2-EPIC-06` | Phase D: Technology Architecture | P2 | `READY` | OpenShift/Terraform Reconciliation, Secrets & Spring Boot `4.1.x` Upgrade |
 | `OPF2-EPIC-07` | Phase E & F: Migration Planning | P1 | `DONE` | Evolutionary Roadmap to V3 Security Hardening & V4 BaaS / Sandwich Architecture |
 | `OPF2-EPIC-08` | Phase G & H: Governance & Change | P2 | `READY` | Diagram Catalogue, Change-Evidence CI & ADR Registry |
@@ -29,16 +29,16 @@
 
 ### Phase B & Phase C — Business & Data (`OPF2-EPIC-03`, `OPF2-EPIC-04`)
 - **`OPF2-US-004`** *(P1 | `DONE`)*: Reconcile `ai-patterns/src/main/resources/scrum-business.md` with actual `com/xbank/opf/patterns/...` classes.
-- **`OPF2-US-005`** *(P1 | `READY`)*: Replace `MongoRepository<Object, String>` in `identity-access/party-data-service` with typed `Consent`, `TppApplication`, and `PartyProfile` documents.
+- **`OPF2-US-005`** *(P1 | `DONE`)*: Replace `MongoRepository<Object, String>` in `identity-access/party-data-service` with typed `ConsentDocument`, `TppApplicationDocument`, and `PartyProfileDocument` documents and repositories.
 - **`OPF2-US-006`** *(P1 | `READY`)*: Implement a `SemanticCacheGate` / `pgvector` repository adapter replacing sandbox-only SQL/shell mocks.
-- **`OPF2-US-007`** *(P1 | `READY`)*: Add PII tokenization and deterministic reconstruction outside prompt context (`Agent3Scoper` -> `DataSanitizerPort`).
+- **`OPF2-US-007`** *(P1 | `DONE`)*: Add PII scrubbing, tokenization, and deterministic reconstruction outside prompt context (`Agent3Scoper` -> `DataSanitizerPort`).
 
 ### Phase C — Application (`OPF2-EPIC-05`)
-- **`OPF2-US-008`** *(P0 | `READY`)*: Refactor `OpenFinanceController` to invoke a hexagonal `FetchAccountsUseCase` rather than querying an unstarted Temporal stub.
-- **`OPF2-US-009`** *(P0 | `READY`)*: Add stateless Spring Security OAuth2 JWT resource-server gates and controller tests in `party-data-service`.
-- **`OPF2-US-010`** *(P1 | `READY`)*: Implement transactional outbox persistence in `mediator-layer` and typed provider ports in `anti-corruption-layer`.
+- **`OPF2-US-008`** *(P0 | `DONE`)*: Refactor `OpenFinanceController` to invoke a hexagonal `FetchAccountsUseCase` -> `FetchAccountsService` -> `OpenFinanceWorkflowPort` (`LocalOpenFinanceWorkflowAdapter` / `TemporalOpenFinanceWorkflowAdapter`) rather than querying an unstarted Temporal stub.
+- **`OPF2-US-009`** *(P0 | `DONE`)*: Add stateless Spring Security OAuth2 JWT resource-server config, `ConsentSecurityValidator` (scope & DPoP checks), `ConsentManagementService` state transitions, and unit/controller tests in `party-data-service`.
+- **`OPF2-US-010`** *(P1 | `DONE`)*: Implement transactional outbox persistence/publish (`PaymentCommand`, `OutboxEvent`, `PaymentCommandService`) in `mediator-layer` and typed `CoreBankingRequest`/`CoreBankingResponse` + XXE-hardened `FinacleXmlMapper` in `anti-corruption-layer`.
 - **`OPF2-US-011`** *(P1 | `READY`)*: Replace hardcoded `ws://localhost:8080` in `presentation-layer/*` and align `frontend-x-bank-souq` onboarding with backend endpoints.
-- **`OPF2-US-012`** *(P1 | `READY`)*: Wire `opf-nebras-java-sdk` and `opf-nebras-mcp-server` to real HTTP transport, DPoP proof signing, and backend gateway calls.
+- **`OPF2-US-012`** *(P1 | `DONE` — Java SDK ports; MCP server live gateway follow-up open)*: Wire `opf-nebras-java-sdk` with injectable `NebrasTransportPort` (`HttpNebrasTransportAdapter` / `LocalNebrasTransportAdapter`) and `DpopProofProviderPort` while keeping backwards-compatible 2-arg `NebrasClient`.
 
 ### Phase D, E, F, G, H (`OPF2-EPIC-06`, `OPF2-EPIC-07`, `OPF2-EPIC-08`)
 - **`OPF2-US-013`** *(P2 | `READY`)*: Resolve EKS-vs-ROSA naming in `infrastructure/terraform/main.tf` and add Zookeeper/KRaft parity to `infrastructure/openshift/03-temporal-kafka.yaml`.
