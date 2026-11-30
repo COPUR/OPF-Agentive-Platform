@@ -44,5 +44,5 @@
 - **`OPF2-US-013`** *(P2 | `READY`)*: Resolve EKS-vs-ROSA naming in `infrastructure/terraform/main.tf` and add Zookeeper/KRaft parity to `infrastructure/openshift/03-temporal-kafka.yaml`.
 - **`OPF2-US-014`** *(P2 | `READY`)*: Replace hardcoded sandbox credentials with Kubernetes Secrets and `.env.example`.
 - **`OPF2-US-015`** *(P2 | `READY`)*: Upgrade Spring Boot `3.2.x` -> `4.1.x` so all modules compile directly with `--release 26`.
-- **`OPF2-US-016`** *(P1 | `DONE`)*: Reconcile `docs/diagrams/nebras_sdk_class_v2.puml` with `NebrasClient.java`, add `docs/diagrams/README.md`, and publish [`docs/diagrams/togaf_adm_cycle_v2.puml`](docs/diagrams/togaf_adm_cycle_v2.puml).
+- **`OPF2-US-016`** *(P1 | `DONE`)*: Reconcile `docs/diagrams/nebras_sdk_class_v2.puml` with `NebrasClient.java`, add `docs/diagrams/README.md`, and publish [`docs/diagrams/togaf_adm_cycle_v2.puml`](docs/diagrams/togaf_adm_cycle_v2.puml) ([rendered SVG](docs/diagrams/rendered/TOGAF_ADM_Cycle_v2.svg)).
 - **`OPF2-US-017`** *(P2 | `READY`)*: Add GitHub Actions CI workflow enforcing Maven tests, frontend builds, PlantUML renders, and ADR governance.
