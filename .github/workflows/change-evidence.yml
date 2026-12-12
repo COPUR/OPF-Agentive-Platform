@@ -19,7 +19,7 @@ jobs:
           fetch-depth: 0
 
       - name: Run Change Evidence and workflow unit tests
-        run: python3 -m unittest scripts/test_verify_change_evidence.py scripts/test_workflow_runners.py
+        run: python3 -m unittest scripts/test_verify_change_evidence.py scripts/test_workflow_runners.py scripts/test_portal_lockfile_sync.py
 
       - name: Verify source changes include tests and docs
         run: |
