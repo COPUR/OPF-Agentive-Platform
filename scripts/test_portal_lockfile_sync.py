@@ -29,7 +29,7 @@ class PortalLockfileSyncTest(unittest.TestCase):
         self._assert_package_min_version("cross-spawn", (7, 1, 2))
 
     def test_minimatch_lock_entries_are_patched(self):
-        self._assert_package_min_version("minimatch", (11, 0, 8))
+        self._assert_package_min_version("minimatch", (11, 0, 13))
 
 
 if __name__ == "__main__":

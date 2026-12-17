@@ -23,3 +23,4 @@ Synchronized with [`BACKLOG.md`](../BACKLOG.md), [`TODO.md`](../TODO.md), and [`
 - [x] Add `docs/diagrams/README.md` and TOGAF ADM Cycle diagram/review.
 - [ ] Fix OpenShift Kafka/Zookeeper vs KRaft topology and externalize sandbox secrets.
 - [ ] Upgrade Spring Boot `3.2.x` -> `4.1.x` for native `--release 26` bytecode compatibility.
+- [x] Close `OPF-78` (V1 slice, Dependabot `#115` / `#116`): exact-pin `minimatch@11.0.13` (`GHSA-3924-r96c-gp9w`) in `presentation-layer/developer-portal` and `presentation-layer/internal-hitl-dashboard`, regenerate lockfiles, and raise `scripts/test_portal_lockfile_sync.py` floor to `(11, 0, 13)`.
