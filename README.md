@@ -1,3 +1,5 @@
+> **Successor Repository Notice:** This repository (`COPUR/OPF-Agentive-Platform`) has been superseded. The surviving, active OPF repository is **[COPUR/OPF_Agentive_Platform_V4](https://github.com/COPUR/OPF_Agentive_Platform_V4)**. All active development, governance, and releases occur in `COPUR/OPF_Agentive_Platform_V4`.
+
 # OPF-Agentive-Platform: The Master Codex
 
 Welcome to the **Agentive Open Finance (BAAS)** platform repository. This document serves as the definitive end-to-end walkthrough for the platform's architecture, implementation, and enterprise governance.
